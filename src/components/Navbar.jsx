@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function Navbar() {
   return (
     <nav className="flex p-4 items-center z-10 fixed top-0 left-0 w-full bg-transparent">
-      <img src="netflix_logo.png" alt="Logo" className="w-25" />
+      <img src="../../public/netflix_logo.png" alt="Logo" className="w-25" />
       <div className="flex gap-3 ml-6 text-white font-bold">
         <Link to="/">Home</Link>
         <Link to="/browse/movies">Movies</Link>
