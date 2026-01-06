@@ -4,9 +4,12 @@ import {
   PlusCircle,
   ThumbsDown,
   ThumbsUp,
+  CheckCircle,
 } from "lucide-react";
-
+import { useMovieList } from "../store/movieListContext";
 function MovieCard({ movie }) {
+  const { addToList, myList } = useMovieList();
+  const isAdded = myList.some((m) => m.id === movie.id);
   return (
     <div className="cursor-pointer w-[300px] h-[160px] relative rounded-lg overflow-hidden hover:scale-110 hover:h-[400px] hover:z-10 transition-all duration-300 group hover:shadow-lg">
       <img
@@ -27,9 +30,14 @@ function MovieCard({ movie }) {
           <button>
             <PlayCircle />
           </button>
-          <button>
-            <PlusCircle />
+          <button onClick={() => addToList(movie)}>
+            {isAdded ? (
+              <CheckCircle className="text-green-500" />
+            ) : (
+              <PlusCircle className="text-white" />
+            )}
           </button>
+
           <button>
             <ThumbsUp />
           </button>
